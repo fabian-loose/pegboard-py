@@ -1,0 +1,62 @@
+[project]
+name = "pegboard-py"
+version = "0.1.0"
+description = "Eine Lochplatte, an der Code-Quality-Tools ausgewählt und über Python-Projekte laufen gelassen werden können."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Fabian Loose", email = "118511305+fabian-loose@users.noreply.github.com" }
+]
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pegboard_py"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.12",
+    "ty>=0.0.35",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort (Import-Sortierung)
+    "B",      # flake8-bugbear (häufige Bug-Quellen)
+    "UP",     # pyupgrade (modernisiert Syntax)
+    "SIM",    # flake8-simplify
+    "RUF",    # ruff-spezifische Regeln
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = [
+    "--strict-markers",
+    "-ra",
+]
+
+[tool.coverage.run]
+source = ["src/pegboard_py"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
