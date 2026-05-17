@@ -1,9 +1,9 @@
 # pegboard-py
 
-Eine Werkbank für Code-Quality-Tools in Python-Projekten.
+Eine Lochplatte für Code-Quality-Tools in Python-Projekten.
 
 Tools wie [Ruff](https://github.com/astral-sh/ruff) oder
-[ty](https://github.com/astral-sh/ty) hängen wie an einem Pegboard
+[ty](https://github.com/astral-sh/ty) hängen wie an einer Lochplatte
 griffbereit nebeneinander. `pegboard-py` lässt dich auswählen, welche
 Tools über welche Dateien laufen sollen, ruft sie für dich auf und
 sammelt die Ergebnisse an einem Ort.
